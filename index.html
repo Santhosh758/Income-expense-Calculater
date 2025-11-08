@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income & Expense Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Financial Tracker</h1>
+
+        <div class="balance-container">
+            <div>
+                <h2>Net Balance</h2>
+                <p id="net-balance" class="balance-amount">$0.00</p>
+            </div>
+            <div class="summary-box income">
+                <h3>Total Income</h3>
+                <p id="total-income" class="income-amount">$0.00</p>
+            </div>
+            <div class="summary-box expense">
+                <h3>Total Expenses</h3>
+                <p id="total-expenses" class="expense-amount">$0.00</p>
+            </div>
+        </div>
+        
+        <form id="transaction-form" class="form-section">
+            <h2>Add New Transaction</h2>
+            <input type="hidden" id="transaction-id" value="">
+
+            <div class="input-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" placeholder="e.g., Salary, Groceries" required>
+            </div>
+
+            <div class="input-group">
+                <label for="amount">Amount (Positive for Income, Negative for Expense)</label>
+                <input type="number" id="amount" placeholder="e.g., 5000 or -50" step="0.01" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submit-button" class="btn btn-add">Add Transaction</button>
+                <button type="button" id="reset-button" class="btn btn-reset">Clear Form</button>
+            </div>
+        </form>
+
+        <div class="transaction-section">
+            <div class="filters">
+                <h3>Filter Transactions</h3>
+                <input type="radio" id="filter-all" name="filter" value="all" checked>
+                <label for="filter-all">All</label>
+
+                <input type="radio" id="filter-income" name="filter" value="income">
+                <label for="filter-income">Income</label>
+
+                <input type="radio" id="filter-expense" name="filter" value="expense">
+                <label for="filter-expense">Expense</label>
+            </div>
+
+            <h2>Transaction History</h2>
+            <ul id="transaction-list" class="transaction-list">
+                </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
